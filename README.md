@@ -9,6 +9,8 @@ Super simple command line launcher for [Sapphire](https://github.com/SapphireSer
 - Adjust the `username` and `password` to match your setup.
 - If your user does not yet exist, run `sapphire.exe -create` to create it. Otherwise run `sapphire.exe` to start the game.
 
+The configuration file is read from the launcher's directory and uses the same base name as the executable. For example, `sapphire_account2.exe` reads `sapphire_account2.ini`. Relative executable and debugger paths are also resolved from that directory.
+
 # Building
 
 ```sh
@@ -20,7 +22,7 @@ You can use [zig-cross](https://github.com/mrexodia/zig-cross) with `--toolchain
 
 # Configuration
 
-The `sapphire.ini` file has the follow fields:
+The `sapphire.ini` file has the following fields:
 
 ```toml
 [sapphire]
@@ -29,8 +31,12 @@ username = <username>
 password = <password>
 executable = ffxiv_dx11.exe
 debugger =
+debug = false
+nostart = false
 languageIndex = 1
 ```
+
+Boolean values accept `true`/`false`, `yes`/`no`, `on`/`off`, or `1`/`0`, without regard to case.
 
 ## Languages
 ```js
@@ -43,4 +49,5 @@ Français = 3
 ## Debugging
 
 - If you run `sapphire.exe -nostart` the launcher will print the command line without starting the game.
-- You can set `debugger = C:\x64dbg\release\x96dbg.exe` and hold down _Ctrl_ or run `sapphire.exe -debug` to start the game under a debugger.
+- You can set `nostart = true` for the same behavior.
+- You can set `debugger = C:\x64dbg\release\x96dbg.exe` and either set `debug = true`, hold down _Ctrl_, or run `sapphire.exe -debug` to start the game under a debugger.
